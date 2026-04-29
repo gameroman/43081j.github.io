@@ -108,7 +108,7 @@ These over-engineered libraries have decided to implement _both_ at runtime - es
 
 We shouldn't build edge-case-first libraries, i.e. those which solve for edge cases we have yet to encounter or are unlikely to ever encounter.
 
-## Example: `is-arrayish` (76M downloads/week)
+## Example: `is-arrayish` (100M downloads/week)
 
 The `is-arrayish` library determines if a value is an `Array` or behaves like one.
 
@@ -116,7 +116,7 @@ There will be some edge cases where this matters a lot, where we want to accept 
 
 However, the common use case clearly will not be that and we could've just used `Array.isArray()` all along.
 
-## Example: `is-number` (90M downloads/week)
+## Example: `is-number` (150M downloads/week)
 
 The `is-number` library determines if a value is a positive, finite number or number-like string (maybe we should name it `is-positive-finite-number` to be more accurate).
 
@@ -126,7 +126,7 @@ The common use case will not be this. The common use case will be that we want t
 
 For those edge cases where we want to _additionally_ validate what kind of number it is, we could use a library (but one which exists for the validation, not for the type check).
 
-## Example: `pascalcase` (9.7M downloads/week)
+## Example: `pascalcase` (11M downloads/week)
 
 The `pascalcase` library transforms text to PascalCase.
 
@@ -141,7 +141,7 @@ It has 1 dependency (`camelcase`) and accepts a variety of input types:
 
 In reality, almost every user will be passing a `string`.
 
-## Example: `is-regexp` (10M downloads/week)
+## Example: `is-regexp` (20M downloads/week)
 
 The `is-regexp` library checks if a value is a `RegExp` object, and supports cross-realm values.
 
@@ -165,7 +165,7 @@ This is indeed useful, and I do support this myself in chai (which I maintain). 
 
 We should build libraries which solve the common use case and make assumptions about the input types they will be given.
 
-## Example: scule (1.8M downloads/week)
+## Example: scule (4M downloads/week)
 
 [scule](https://www.npmjs.com/package/scule) is a library for transforming casing of text (e.g. camel case, etc).
 
@@ -173,7 +173,7 @@ It only accepts inputs it is designed for (strings and arrays of strings) and ha
 
 In most of the functions it exports, it assumes valid input data types.
 
-## Example: dlv (14.9M downloads/week)
+## Example: dlv (50M downloads/week)
 
 [dlv](https://www.npmjs.com/package/dlv) is a library for deep property access.
 
@@ -199,9 +199,9 @@ An overly-granular library is one where someone took a useful library and split 
 
 Some examples:
 
-- `shebang-regex` - 2LOC, does the same as `startsWith('#!')`, **86M downloads/week**
+- `shebang-regex` - 2LOC, does the same as `startsWith('#!')`, **170M downloads/week**
 - `is-whitespace` - 7LOC, checks if a string is only whitespace, **1M downloads/week**
-- `is-npm` - 8LOC, checks `npm_config_user_agent` or `npm_package_json` are set, **7M downloads/week**
+- `is-npm` - 8LOC, checks `npm_config_user_agent` or `npm_package_json` are set, **10M downloads/week**
 
 This is a personal preference some maintainers clearly prefer. The thought seems to be that by having atomic libraries, you can easily build your next library mostly from the existing building blocks you have.
 
